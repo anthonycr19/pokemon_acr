@@ -24,20 +24,28 @@ def pokemon_list(request):
 
     data_context = [
         {
-        'nombre': 'Charmander',
-        'numero_pokedex': '5'
+            'nombre': 'Charmander',
+            'numero_pokedex': '5',
+            'region': 'Kanto',
+            'nivel': 4,
         },
         {
             'nombre': 'Ditto',
-            'numero_pokedex': '15'
+            'numero_pokedex': '15',
+            'region': 'Kanto',
+            'nivel': 40,
         },
         {
             'nombre': 'Pikachu',
-            'numero_pokedex': '25'
+            'numero_pokedex': '25',
+            'region': 'Kanto',
+            'nivel': 24,
         },
         {
             'nombre': 'Geodude',
-            'numero_pokedex': '35'
+            'numero_pokedex': '35',
+            'region': 'Kanto',
+            'nivel': 16,
         },
     ]
 
