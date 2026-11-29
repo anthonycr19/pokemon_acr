@@ -3,22 +3,25 @@ from .models import Entrenador, EspeciePokemon, PokemonCapturado
 
 # Register your models here.
 
-admin.site.register([EspeciePokemon, PokemonCapturado])
+#admin.site.register([PokemonCapturado])
 
 @admin.register(Entrenador)
 class EntrenadorAdmin(admin.ModelAdmin):
+
     list_display = ('id', 'nombre', 'region')
+    list_filter = ("region",)
+    search_fields = ("nombre", "region")
+    fields = ("region", "nombre")
+    ordering = ("nombre",)
+    list_per_page = 4
+    readonly_fields = ("id",)
 
-"""
-Participación:
+@admin.register(EspeciePokemon)
+class EspeciePokemonAdmin(admin.ModelAdmin):
+    list_display = ('id', 'nombre', 'numero_pokedex')
+    search_fields = ("nombre",)
 
-1. Crear el nuevo campo en el modelo y migrarlo a la BD
-2. Agregar al admin todos los modelos para que no se vean como registros objets
-3. Agregar 5 registros y también mostrarlo en sus capturas
 
-Correo:
-Asunto: Participación - A 1era práctica
-Hora Límite: 11:00 pm
-Adjuntas sus capturas en un archivo pdf: nombre_apellido_participación_01.pdf
-
-"""
+@admin.register(PokemonCapturado)
+class PokemonCapturadoAdmin(admin.ModelAdmin):
+    list_display = ('id', 'entrenador', 'especie', 'apodo', 'nivel')
