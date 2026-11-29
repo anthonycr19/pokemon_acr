@@ -1,0 +1,15 @@
+<h1>Capturas</h1>
+<ul><li>Pikachu</li><li>Staryu</li></ul>
+<a href="/pokemon/">Volver al listado</a>
+<table>
+  <tr><th>Especie</th><th>Nivel</th></tr>
+  <tr><td>Pikachu</td><td>5</td></tr>
+</table>
+
+{#<p>{{ data.nombre }}</p>#}
+{#<p>{{ data.numero_pokedex }}</p>#}
+
+{% for pokemon in data %}
+    <p>{{ pokemon.nombre }}</p>
+    <p>{{ pokemon.numero_pokedex }}</p>
+{% endfor %}
