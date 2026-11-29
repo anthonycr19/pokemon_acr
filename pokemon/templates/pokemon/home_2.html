@@ -10,12 +10,12 @@
         <p>{{ pokemon.nombre }}</p>
         <p>{{ pokemon.numero_pokedex }}</p>
     {% endfor %}
-{% endcomment %}
+    {% endcomment %}
 
     {% comment %}
     {% for pokemon in data reversed %}
         <p><strong>(Lower) Nombre: </strong> {{ pokemon.nombre | lower}}</p>
-        <p><strong>(Slugify) Nombre: </strong> {{ pokemon.nombre | slugify}}</p>
+        <p><strong>(Slugify) Nombre y region: </strong> {{ pokemon.nombre|add:" "|add:pokemon.region| slugify}}</p>
         <p><strong>(Cut) Nombre: </strong> {{ pokemon.nombre | cut:" "}}</p>
         <p><strong>Número en la Pokedex: </strong>{{ pokemon.numero_pokedex}}</p>
         <p><strong>Region: </strong> {{ pokemon.region}}</p>
@@ -29,22 +29,21 @@
           <p><strong>Nivel alcanzado: </strong>Nivel inicial</p>
         {% endif %}
 
-        <button ></button>
     {% endfor %}
-{% endcomment %}
+    {% endcomment %}
 
-    <h3>Lista de pokemons registrador</h3>
+    <h3>Lista de Pókemones registrados</h3>
 
     <div class="card-body">
         <table class="table table-striped">
             <thead>
-            <tr>
-                <th scope="col">#</th>
-                <th scope="col">Nombre</th>
-                <th scope="col">Región</th>
-                <th scope="col">Número en Pokedex</th>
-                <th scope="col">Acción</th>
-            </tr>
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Nombre</th>
+                    <th scope="col">Región</th>
+                    <th scope="col">Número en Pokedex</th>
+                    <th scope="col">Acción</th>
+                </tr>
             </thead>
             <tbody>
             {% for pokemon in data %}
