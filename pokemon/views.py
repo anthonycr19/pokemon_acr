@@ -54,7 +54,7 @@ def pokemon_list(request):
 """
 Participación:
 
-Realizar en el archivo base.html las siguiente tablas:
+Realizar en el archivo home_2.html las siguiente tablas:
 
 1. Crear una segunda tabla donde se muestren únicamente los Pokémon pertenecientes a la región Kanto 
 y cuyo nivel sea mayor o igual a 30.
