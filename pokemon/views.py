@@ -50,3 +50,28 @@ def pokemon_list(request):
     ]
 
     return render(request, 'pokemon/home_2.html', context={'data': data_context})
+
+"""
+Participación:
+
+Realizar en el archivo base.html las siguiente tablas:
+
+1. Crear una segunda tabla donde se muestren únicamente los Pokémon pertenecientes a la región Kanto 
+y cuyo nivel sea mayor o igual a 30.
+
+Para ello combinar las estructuras de iteración, las estructuras condicionales, los operadores de comparación 
+y un operador lógico and dentro de la plantilla.
+
+2. Mostrar todos los Pokémon registrados en una tabla, ordenados de mayor a menor según su nivel, 
+utilizando los filtros propios del motor de plantillas de Django.
+
+Adicionalmente, incorporar una columna que enumere automáticamente cada registro y 
+mostrar la cantidad total de Pokémon al final de la tabla.
+
+Pista (hacer cambio respectivamente para que funcione en tu plantilla): {{ pokemons|length }}
+
+Asunto: Participación a 1era práctica
+Correo: docente.cerseu.unmsm@gmail.com
+Hora de entrega: 11:59 pm - 29 Nov
+
+"""
