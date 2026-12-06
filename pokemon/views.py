@@ -128,7 +128,7 @@ Mostrar los resultados en su respectivo template:
 - Mostrar un mensaje cuando no existan resultados.
 
 2. Crear una nueva vista que permita mostrar los Pokémon pertenecientes a la región Kanto
-Ordenar los Pokémon alfabéticamente por nombre.
+-Ordenar los Pokémon alfabéticamente por nombre.
 Mostrar los resultados en su respectivo template: 
 - Los resultados en una tabla de Bootstrap
 - Mostrar la cantidad total de Pokémon de dicha región
