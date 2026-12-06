@@ -1,0 +1,20 @@
+{% extends "pokemon/base.html" %}
+
+{% block title %}{{ pokemon.nombre }} | Pokémon Trainer Manager{% endblock %}
+
+{% block content %}
+    <main class="container py-4">
+        <section class="border rounded-4 p-4" aria-labelledby="nombre-pokemon">
+            <h1 id="nombre-pokemon" class="mb-3">{{ pokemon.nombre }}</h1>
+            <dl class="mb-4">
+                <dt>Número en la Pokédex</dt>
+                <dd>{{ pokemon.numero_pokedex }}</dd>
+                <dt>Región</dt>
+                <dd>{{ pokemon.region|default:"Sin región asignada" }}</dd>
+                <dt>Nivel</dt>
+                <dd>{{ pokemon.nivel }}</dd>
+            </dl>
+            <a class="btn-solid theme-primary" href="{% url 'lista_pokemon' %}">Volver a la lista</a>
+        </section>
+    </main>
+{% endblock %}

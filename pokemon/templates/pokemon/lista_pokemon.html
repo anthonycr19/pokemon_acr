@@ -33,7 +33,7 @@
     {% endcomment %}
 
     <h3>Lista de Pókemones registrados</h3>
-
+    <p>Total Pokemon Registrados: {{ total }}</p>
     <div class="card-body">
         <table class="table table-striped">
             <thead>
@@ -46,16 +46,24 @@
                 </tr>
             </thead>
             <tbody>
+
             {% for pokemon in data %}
                 <tr>
                     <th scope="row">{{ forloop.counter }}</th>
                     <td><p>{{ pokemon.nombre }}</p></td>
-                    <td><p>{{ pokemon.region }}</p></td>
+                    <td>
+{#                        <p>{{ pokemon.region|default:"Sin región" }}</p>#}
+                    </td>
                     <td><p>{{ pokemon.numero_pokedex }}</p></td>
                     <td>
+                        <a class="btn-subtle theme-primary" href="">Ver detalle</a>
                         <a class="btn-subtle theme-primary" href="" role="button">Editar</a>
                         <a class="btn-subtle theme-danger" href="" role="button">Eliminar</a>
                     </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="5">Aún no hay Pokémon registrados.</td>
                 </tr>
             {% endfor %}
 

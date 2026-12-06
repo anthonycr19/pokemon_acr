@@ -1,11 +1,16 @@
 {% extends "pokemon/base.html" %}
 
-{% block title %}Listado de capturas{% endblock %}
+{% block title %}
+    Inicio | Pokémon Trainer Manager
+{% endblock %}
+
 {% block content %}
-  <h1>{{ titulo }}</h1>
-  <p>Bienvenido al catálogo de capturas.</p>
-
-
-
+    <main class="container py-5">
+        <section class="border rounded-4 p-4 md:p-5" aria-labelledby="titulo-bienvenida">
+            <h1 id="titulo-bienvenida" class="mb-3">{{ titulo }}</h1>
+            <p class="lead mb-4">Consulta los Pokémon registrados, sus regiones y sus números en la Pokédex.</p>
+            <a class="btn-solid theme-primary" href="{% url 'lista_pokemon' %}">Ver lista de Pokémon</a>
+        </section>
+    </main>
 {% endblock %}
 

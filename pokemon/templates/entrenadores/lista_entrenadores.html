@@ -1,0 +1,34 @@
+{% extends "pokemon/base.html" %}
+
+{% block title %}Lista de entrenadores | Pokémon Trainer Manager{% endblock %}
+
+{% block content %}
+    <main class="container py-4">
+        <h1 class="mb-3">Lista de entrenadores</h1>
+
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Región</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for entrenador in entrenadores %}
+                        <tr>
+                            <th scope="row">{{ forloop.counter }}</th>
+                            <td>{{ entrenador.nombre }}</td>
+                            <td>{{ entrenador.region|default:"Sin región asignada" }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="3">Aún no hay entrenadores registrados.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+{% endblock %}
