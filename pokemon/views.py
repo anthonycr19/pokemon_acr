@@ -119,26 +119,42 @@ def lista_entrenadores(request):
 """
 Participación:
 
-Realizar en el archivo lista_pokemon.html las siguientes tablas:
+Realizar en el archivo views.py las siguientes ORMs con sus respectivoas vistas:
 
-1. Crear una segunda tabla donde se muestren únicamente los Pokémon pertenecientes a la región Kanto 
-y cuyo nivel sea mayor o igual a 30.
+1. Crear una nueva vista que permita mostrar todos los Pokémon cuyo nivel sea mayor o igual a 50
+- Ordenar los resultados por nivel de forma descendente.
+Mostrar los resultados en su respectivo template: 
+- La cantidad total de Pokémon encontrados, 
+- Mostrar un mensaje cuando no existan resultados.
 
-Para ello combinar las estructuras de iteración, las estructuras condicionales, los operadores de comparación 
-y un operador lógico and dentro de la plantilla.
+2. Crear una nueva vista que permita mostrar los Pokémon pertenecientes a la región Kanto
+Ordenar los Pokémon alfabéticamente por nombre.
+Mostrar los resultados en su respectivo template: 
+- Los resultados en una tabla de Bootstrap
+- Mostrar la cantidad total de Pokémon de dicha región
 
-2. Mostrar en una tercera tabla todos los Pokémon registrados, ordenados de mayor a menor según su nivel,
-utilizando los filtros propios del motor de plantillas de Django.
+3. Crear una nueva vista que permita mostrar un resumen de los Pokémon registrados en la base de datos.
+Cantidad total de Pokémon registrados.
+Cantidad de Pokémon con nivel mayor a 50.
+Cantidad de Pokémon con nivel menor o igual a 30.
+Cantidad de Pokémon pertenecientes a la región Kanto.
+Presentar estos resultados utilizando un componente Card de Bootstrap (Sugerencia)
 
-Adicionalmente, incorporar una columna que enumere automáticamente cada registro y 
-mostrar la cantidad total de Pokémon al final de la tabla.
+ESTRUCTURA DE SUGERENCIA:
 
-Pista (hacer cambio respectivamente para que funcione en tu plantilla): {{ pokemons|length }}
++----------------------+----------------------+------------------------+-------------------------+
+| Ejercicio            | View                 | URL                    | Template                |
++----------------------+----------------------+------------------------+-------------------------+
+| Pokémon de alto nivel| pokemon_alto_nivel   | /pokemon/alto-nivel/   | pokemon_alto_nivel.html |
+| Pokémon por región   | pokemon_por_region   | /pokemon/por-region/   | pokemon_por_region.html|
+| Estadísticas Pokémon | pokemon_estadisticas | /pokemon/estadisticas/ | pokemon_estadisticas.html|
++----------------------+----------------------+------------------------+-------------------------+
 
-Adjuntar al correo de entrega un solo archivo PDF llamado nombra_apellido_participacio.pdf con las capturas de pantalla de los resultados.
+Adjuntar al correo de entrega un solo archivo PDF llamado nombra_apellido_participacion.pdf con las capturas de pantalla 
+de los resultados que se verán en el navegador de tu proyecto: pokemon_manager.
 
-Asunto: Participación a 1era práctica
+Asunto: Participación para 2da práctica
 Correo: docente.cerseu.unmsm@gmail.com
-Hora de entrega: 11:59 pm - 29 Nov
+Hora de entrega: 11:59 pm - 07 Dic
 
 """
