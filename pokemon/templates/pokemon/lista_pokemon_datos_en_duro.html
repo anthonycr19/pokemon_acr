@@ -1,0 +1,38 @@
+{% extends "pokemon/base.html" %}
+
+{% block title %}Pokémon con datos en duro{% endblock %}
+
+{% block content %}
+    <main class="pokemon-page">
+        <header class="pokemon-header">
+            <h1>Pokémon con datos en duro</h1>
+            <a class="pokemon-button" href="{% url 'lista_pokemon' %}">Ver lista con ORM</a>
+        </header>
+        <p>Total de Pokémon registrados: {{ total }}</p>
+
+        <div class="pokemon-panel pokemon-table-wrap">
+            <table class="pokemon-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Número en la Pokédex</th>
+                        <th scope="col">Región</th>
+                        <th scope="col">Nivel</th>
+                        <th scope="col">Detalle</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for pokemon in data %}
+                        <tr>
+                            <th scope="row">{{ pokemon.nombre }}</th>
+                            <td>{{ pokemon.numero_pokedex }}</td>
+                            <td>{{ pokemon.region|default:"Sin región" }}</td>
+                            <td>{{ pokemon.nivel }}</td>
+                            <td><a class="pokemon-button" href="{% url 'detalle' pokemon.numero_pokedex %}">Ver detalle</a></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+{% endblock %}

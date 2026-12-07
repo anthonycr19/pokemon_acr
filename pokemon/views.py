@@ -22,20 +22,27 @@ def pokemon(request):
 
     return render(request, "pokemon/bienvenida.html", data_mensaje)
 
-# POKEMON_REGISTRADOS = [
-#     {'nombre': 'Charmander', 'numero_pokedex': '4', 'region': 'Kanto', 'nivel': 4},
-#     {'nombre': 'Ditto', 'numero_pokedex': '132', 'region': 'Kanto', 'nivel': 40},
-#     {'nombre': 'Pikachu', 'numero_pokedex': '25', 'region': 'Kanto', 'nivel': 24},
-#     {'nombre': 'Geodude', 'numero_pokedex': '74', 'region': '', 'nivel': 16},
-#     {'nombre': 'Bulbasaur', 'numero_pokedex': '1', 'region': 'Kanto', 'nivel': 12},
-#     {'nombre': 'Squirtle', 'numero_pokedex': '7', 'region': 'Kanto', 'nivel': 18},
-#     {'nombre': 'Pidgeotto', 'numero_pokedex': '17', 'region': 'Kanto', 'nivel': 32},
-# ]
+POKEMON_REGISTRADOS = [
+    {'nombre': 'Charmander', 'numero_pokedex': '4', 'region': 'Kanto', 'nivel': 4},
+    {'nombre': 'Ditto', 'numero_pokedex': '132', 'region': 'Kanto', 'nivel': 40},
+    {'nombre': 'Pikachu', 'numero_pokedex': '25', 'region': 'Kanto', 'nivel': 24},
+    {'nombre': 'Geodude', 'numero_pokedex': '74', 'region': '', 'nivel': 16},
+    {'nombre': 'Bulbasaur', 'numero_pokedex': '1', 'region': 'Kanto', 'nivel': 12},
+    {'nombre': 'Squirtle', 'numero_pokedex': '7', 'region': 'Kanto', 'nivel': 18},
+    {'nombre': 'Pidgeotto', 'numero_pokedex': '17', 'region': 'Kanto', 'nivel': 32},
+]
+
+
+def lista_pokemon_datos_en_duro(request):
+    return render(request, 'pokemon/lista_pokemon_datos_en_duro.html', {
+        'data': POKEMON_REGISTRADOS,
+        'total': len(POKEMON_REGISTRADOS),
+    })
 
 
 def lista_pokemon(request):
 
-    #Obtener todos los registros de una tabla
+    #1. Obtener todos los registros de una tabla
     #POKEMON_REGISTRADOS = EspeciePokemon.objects.all()
     # Obtener todos los entrenadores:
     #entrenadores = Entrenador.objects.all()
@@ -85,7 +92,7 @@ def lista_pokemon(request):
     #POKEMON_REGISTRADOS = EspeciePokemon.objects.order_by('-numero_pokedex')
 
     # 8. Limitar resultados
-    POKEMON_REGISTRADOS = EspeciePokemon.objects.order_by('nombre')[:3]
+    especies = EspeciePokemon.objects.order_by('nombre')[:3]
     #POKEMON_REGISTRADOS = EspeciePokemon.objects.order_by('numero_pokedex')[:3]
 
     # 9. Contar registros
@@ -97,12 +104,12 @@ def lista_pokemon(request):
     # PokemonCapturado.objects.filter(especie__nombre='Pikachu')
 
     # 11. Actualizar datos
-    PokemonCapturado.objects.filter(apodo='Pika').update(nivel=45)
+    # PokemonCapturado.objects.filter(apodo='Pika').update(nivel=45)
 
     # 12. Eliminar registros
-    PokemonCapturado.objects.filter(apodo='Pika').delete()
+    # PokemonCapturado.objects.filter(apodo='Pika').delete()
 
-    return render(request, 'pokemon/lista_pokemon.html', context={'data': POKEMON_REGISTRADOS, 'total': total})
+    return render(request, 'pokemon/lista_pokemon.html', context={'data': especies, 'total': total})
 
 
 def lista_entrenadores(request):

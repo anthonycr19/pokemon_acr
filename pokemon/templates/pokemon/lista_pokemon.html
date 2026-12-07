@@ -3,74 +3,77 @@
 {#<p>{{ data.nombre }}</p>#}
 {#<p>{{ data.numero_pokedex }}</p>#}
 
+{% block title %}Pokémon con ORM{% endblock %}
+
 {% block content %}
-    <h1>¡¡Bienvenidos!!</h1>
-    {% comment %}
-    {% for pokemon in data reversed %}
-        <p>{{ pokemon.nombre }}</p>
-        <p>{{ pokemon.numero_pokedex }}</p>
-    {% endfor %}
-    {% endcomment %}
+    <main class="pokemon-page">
+        <header class="pokemon-header">
+            <h1>Pokémon con ORM</h1>
+            <a class="pokemon-button" href="{% url 'lista_pokemon_datos_en_duro' %}">Ver lista con datos en duro</a>
+        </header>
+        {% comment %}
+        {% for pokemon in data reversed %}
+            <p>{{ pokemon.nombre }}</p>
+            <p>{{ pokemon.numero_pokedex }}</p>
+        {% endfor %}
+        {% endcomment %}
 
-    {% comment %}
-    {% for pokemon in data reversed %}
-        <p><strong>(Lower) Nombre: </strong> {{ pokemon.nombre | lower}}</p>
-        <p><strong>(Slugify) Nombre y region: </strong> {{ pokemon.nombre|add:" "|add:pokemon.region| slugify}}</p>
-        <p><strong>(Cut) Nombre: </strong> {{ pokemon.nombre | cut:" "}}</p>
-        <p><strong>Número en la Pokedex: </strong>{{ pokemon.numero_pokedex}}</p>
-        <p><strong>Region: </strong> {{ pokemon.region}}</p>
-        <p><strong>Nivel: </strong> {{ pokemon.nivel}}</p>
+        {% comment %}
+        {% for pokemon in data reversed %}
+            <p><strong>(Lower) Nombre: </strong> {{ pokemon.nombre | lower}}</p>
+            <p><strong>(Slugify) Nombre y region: </strong> {{ pokemon.nombre|add:" "|add:pokemon.region| slugify}}</p>
+            <p><strong>(Cut) Nombre: </strong> {{ pokemon.nombre | cut:" "}}</p>
+            <p><strong>Número en la Pokedex: </strong>{{ pokemon.numero_pokedex}}</p>
+            <p><strong>Region: </strong> {{ pokemon.region}}</p>
+            <p><strong>Nivel: </strong> {{ pokemon.nivel}}</p>
 
-        {% if pokemon.nivel >= 20 %}
-            <p><strong>Nivel alcanzado: </strong> avanzado</p>
-        {% elif pokemon.nivel >= 8 %}
-          <p><strong>Nivel alcanzado: </strong>Nivel intermedio</p>
-        {% else %}
-          <p><strong>Nivel alcanzado: </strong>Nivel inicial</p>
-        {% endif %}
+            {% if pokemon.nivel >= 20 %}
+                <p><strong>Nivel alcanzado: </strong> avanzado</p>
+            {% elif pokemon.nivel >= 8 %}
+              <p><strong>Nivel alcanzado: </strong>Nivel intermedio</p>
+            {% else %}
+              <p><strong>Nivel alcanzado: </strong>Nivel inicial</p>
+            {% endif %}
 
-    {% endfor %}
-    {% endcomment %}
+        {% endfor %}
+        {% endcomment %}
 
-    <h3>Lista de Pókemones registrados</h3>
-    <p>Total Pokemon Registrados: {{ total }}</p>
-    <div class="card-body">
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th scope="col">#</th>
-                    <th scope="col">Nombre</th>
-                    <th scope="col">Región</th>
-                    <th scope="col">Número en Pokedex</th>
-                    <th scope="col">Acción</th>
-                </tr>
-            </thead>
-            <tbody>
+        <p>Total de Pokémon registrados: {{ total }}</p>
+        <div class="pokemon-panel pokemon-table-wrap">
+            <table class="pokemon-table">
+                <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Número en la Pokédex</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
 
-            {% for pokemon in data %}
-                <tr>
-                    <th scope="row">{{ forloop.counter }}</th>
-                    <td><p>{{ pokemon.nombre }}</p></td>
-                    <td>
-{#                        <p>{{ pokemon.region|default:"Sin región" }}</p>#}
-                    </td>
-                    <td><p>{{ pokemon.numero_pokedex }}</p></td>
-                    <td>
-                        <a class="btn-subtle theme-primary" href="">Ver detalle</a>
-                        <a class="btn-subtle theme-primary" href="" role="button">Editar</a>
-                        <a class="btn-subtle theme-danger" href="" role="button">Eliminar</a>
-                    </td>
-                </tr>
-            {% empty %}
-                <tr>
-                    <td colspan="5">Aún no hay Pokémon registrados.</td>
-                </tr>
-            {% endfor %}
+                {% for pokemon in data %}
+                    <tr>
+                        <th scope="row">{{ forloop.counter }}</th>
+                        <td>{{ pokemon.nombre }}</td>
+                        <td>{{ pokemon.numero_pokedex }}</td>
+                        <td>
+                            <div class="pokemon-actions">
+                                <button class="pokemon-button" type="button" disabled>Ver detalle</button>
+                                <button class="pokemon-button pokemon-button-edit" type="button" disabled>Editar</button>
+                                <button class="pokemon-button pokemon-button-delete" type="button" disabled>Eliminar</button>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="4">Aún no hay Pokémon registrados.</td>
+                    </tr>
+                {% endfor %}
 
-            </tbody>
-        </table>
+                </tbody>
+            </table>
 
-    </div>
-    <button type="button" class="btn-solid theme-success">Entrenar Pókemon</button>
+        </div>
+    </main>
 
 {% endblock %}

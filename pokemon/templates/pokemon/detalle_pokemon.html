@@ -3,8 +3,8 @@
 {% block title %}{{ pokemon.nombre }} | Pokémon Trainer Manager{% endblock %}
 
 {% block content %}
-    <main class="container py-4">
-        <section class="border rounded-4 p-4" aria-labelledby="nombre-pokemon">
+    <main class="pokemon-page">
+        <section class="pokemon-panel p-4" aria-labelledby="nombre-pokemon">
             <h1 id="nombre-pokemon" class="mb-3">{{ pokemon.nombre }}</h1>
             <dl class="mb-4">
                 <dt>Número en la Pokédex</dt>
@@ -14,7 +14,7 @@
                 <dt>Nivel</dt>
                 <dd>{{ pokemon.nivel }}</dd>
             </dl>
-            <a class="btn-solid theme-primary" href="{% url 'lista_pokemon' %}">Volver a la lista</a>
+            <a class="pokemon-button" href="{% url 'lista_pokemon_datos_en_duro' %}">Volver a la lista con datos en duro</a>
         </section>
     </main>
 {% endblock %}
