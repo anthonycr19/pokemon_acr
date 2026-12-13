@@ -253,7 +253,6 @@ Utilizarla como guía para desarrollar este ejercicio.
 2. Implementar una vista basada en clases que permita registrar nuevos entrenadores desde el aplicativo web.
 Requisitos:
 - Utilizar CreateView y ModelForm.
-- Aplicar Bootstrap al formulario.
 - Incorporar los botones Guardar y Cancelar.
 - Redireccionar al listado de entrenadores después del registro.
 
@@ -266,9 +265,7 @@ Requisitos:
 # CONSIDERACIONES:
 # - Mantener el diseño del aplicativo desarrollado en clase.
 # - Reutilizar las plantillas y componentes existentes.
-# - Verificar el correcto funcionamiento de ambas vistas.
 # - Subir los cambios a tu repositorio repositorio Git.
-
 
 Adjuntar al correo de entrega tu archivo PDF llamado nombra_apellido_participacion.pdf con las capturas 
 de pantalla necesarias de los resultados que se verán en el navegador de tu proyecto: pokemon_manager.
