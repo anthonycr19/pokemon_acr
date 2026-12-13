@@ -8,4 +8,9 @@ urlpatterns = [
     path("lista_pokemon_datos_en_duro/", views.lista_pokemon_datos_en_duro, name="lista_pokemon_datos_en_duro"),
     path("lista_entrenadores/", views.lista_entrenadores, name="lista_entrenadores"),
     path("pokemon_bienvenida/", views.pokemon, name="pokemon_welcome"),
+
+    path('pokemon_delete/<int:numero_pokedex>', views.pokemon_delete, name="pokemon_delete"),
+    path('pokemon_edit/<int:numero_pokedex>', views.pokemon_edit, name="pokemon_edit"),
+    path('pokemon_create/', views.pokemon_create, name="pokemon_create"),
+    path('pokemon_detail/<int:numero_pokedex>', views.pokemon_detail, name="pokemon_detail"),
 ]

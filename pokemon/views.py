@@ -1,5 +1,10 @@
-from django.shortcuts import render
+from multiprocessing import context
+
+from django.shortcuts import render, get_object_or_404
 from django.http import Http404, HttpResponse
+from django.shortcuts import render, redirect
+
+from pokemon.forms import PokemonForm
 # Create your views here.
 
 from pokemon.models import Entrenador, EspeciePokemon, PokemonCapturado
@@ -43,7 +48,7 @@ def lista_pokemon_datos_en_duro(request):
 def lista_pokemon(request):
 
     #1. Obtener todos los registros de una tabla
-    #POKEMON_REGISTRADOS = EspeciePokemon.objects.all()
+    especies = EspeciePokemon.objects.all()
     # Obtener todos los entrenadores:
     #entrenadores = Entrenador.objects.all()
 
@@ -92,7 +97,7 @@ def lista_pokemon(request):
     #POKEMON_REGISTRADOS = EspeciePokemon.objects.order_by('-numero_pokedex')
 
     # 8. Limitar resultados
-    especies = EspeciePokemon.objects.order_by('nombre')[:3]
+    #especies = EspeciePokemon.objects.order_by('nombre')[:3]
     #POKEMON_REGISTRADOS = EspeciePokemon.objects.order_by('numero_pokedex')[:3]
 
     # 9. Contar registros
@@ -122,7 +127,48 @@ def lista_entrenadores(request):
 
     return render(request, 'entrenadores/lista_entrenadores.html', {'entrenadores': entrenadores})
 
+def pokemon_delete(request, numero_pokedex):
 
+    PokemonCapturado.objects.filter(especie_id=numero_pokedex).delete()
+    pokemon = EspeciePokemon.objects.get(numero_pokedex=numero_pokedex)
+    pokemon.delete()
+
+    return redirect('lista_pokemon')
+
+
+def pokemon_edit(request, numero_pokedex):
+    pokemon = EspeciePokemon.objects.get(numero_pokedex=numero_pokedex)
+
+    form = PokemonForm(initial={'nombre': pokemon.nombre, 'numero_pokedex': pokemon.numero_pokedex})
+
+    if request.method == 'POST':
+        form = PokemonForm(request.POST, instance= pokemon)
+        if form.is_valid():
+            form.save()
+            return redirect('lista_pokemon')
+
+    return render(request, 'pokemon/pokemon_edit.html', {'form': form})
+
+def pokemon_create(request):
+    if request.method == "POST":
+        form = PokemonForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('lista_pokemon')
+    else:
+        form = PokemonForm()
+
+    return render(request, 'pokemon/pokemon_create.html', {'form': form})
+
+
+def pokemon_detail(request, numero_pokedex):
+    pokemon = get_object_or_404(EspeciePokemon, numero_pokedex=numero_pokedex)
+
+    context = {
+        'pokemon': pokemon
+    }
+
+    return render(request, 'pokemon/pokemon_detail.html', context)
 """
 Participación:
 

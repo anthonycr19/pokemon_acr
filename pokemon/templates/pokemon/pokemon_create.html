@@ -1,0 +1,26 @@
+{% extends "pokemon/base.html" %}
+
+{% block content %}
+    <div class="card">
+      <div class="card-body">
+        <h4>Crear Pokemon</h4>
+          <form method="POST">
+              {% csrf_token %}
+
+              <div class="mb-3">
+                  <p>nombre</p>
+                  {{ form.nombre }}
+              </div>
+
+              <div class="mb-3">
+                  <p>numero_pokedex</p>
+                  {{ form.numero_pokedex }}
+              </div>
+
+              <a class="btn btn-danger" href={% url 'lista_pokemon' %}>Cancelar</a>
+              <button type="submit" class="btn btn-primary">Crear Pokemon </button>
+          </form>
+      </div>
+    </div>
+
+{% endblock %}

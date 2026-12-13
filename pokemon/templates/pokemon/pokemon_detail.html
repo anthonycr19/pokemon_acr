@@ -1,0 +1,18 @@
+{% extends "pokemon/base.html" %}
+
+{% block content %}
+  <div class="card">
+      <div class="card-body">
+        <h4>Detalle Pokemon</h4>
+            <p><strong>ID: </strong> {{ pokemon.id }}</p>
+
+            <p><strong>Nombre: </strong>{{ pokemon.nombre }}</p>
+
+            <p><strong>Número Pokédex: </strong>{{ pokemon.numero_pokedex }}</p>
+
+            <a class="btn btn-secondary" href={% url 'lista_pokemon' %}>Regresar</a>
+            <a class="pokemon-button" href="{% url 'pokemon_edit' pokemon.numero_pokedex %}">Editar</a>
+      </div>
+  </div>
+
+{% endblock %}

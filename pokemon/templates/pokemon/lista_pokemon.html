@@ -58,9 +58,10 @@
                         <td>{{ pokemon.numero_pokedex }}</td>
                         <td>
                             <div class="pokemon-actions">
-                                <button class="pokemon-button" type="button" disabled>Ver detalle</button>
-                                <button class="pokemon-button pokemon-button-edit" type="button" disabled>Editar</button>
-                                <button class="pokemon-button pokemon-button-delete" type="button" disabled>Eliminar</button>
+
+                                <a class="pokemon-button" href="{% url 'pokemon_detail' pokemon.numero_pokedex %}">Ver detalle</a>
+                                <a class="pokemon-button pokemon-button-edit" href="{% url 'pokemon_edit' pokemon.numero_pokedex %}">Editar</a>
+                                <a class="pokemon-button pokemon-button-delete" href="{% url 'pokemon_delete' pokemon.numero_pokedex %}">Eliminar</a>
                             </div>
                         </td>
                     </tr>
