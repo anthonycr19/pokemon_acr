@@ -18,4 +18,6 @@ urlpatterns = [
     #URLs para las VBC
     path('pokemon_list_vbc/', views.PokemonListVBC.as_view(), name="pokemon_list_vbc"),
     path('pokemon_create_vbc', views.PokemonCreateVBC.as_view(), name="pokemon_create_vbc"),
+    path("pokemon_primera_parte_vbc", views.PokemonPrimeraParteListVBC.as_view(), name="pokemon_primera_parte_vbc"
+),
 ]

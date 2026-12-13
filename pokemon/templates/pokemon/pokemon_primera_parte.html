@@ -1,0 +1,39 @@
+{% extends "pokemon/base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-3">Pokémon - Primera parte</h2>
+    <p>Pokémon con número de Pokédex del 1 al 50, ordenados alfabéticamente.</p>
+
+    <p><strong>Total de Pokémon:</strong>{{ object_list|length }}</p>
+
+    <table class="table table-striped table-hover table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>N.º</th>
+                <th>Nombre</th>
+                <th>Número de Pokédex</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for pokemon in object_list %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ pokemon.nombre }}</td>
+                    <td>{{ pokemon.numero_pokedex }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="3" class="text-center">
+                        No se encontraron Pokémon.
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

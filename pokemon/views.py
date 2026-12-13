@@ -223,46 +223,58 @@ class PokemonCreateVBC(CreateView):
     template_name = 'pokemon/pokemon_create.html'
     success_url = reverse_lazy('pokemon_list_vbc')
 
+class PokemonPrimeraParteListVBC(ListView):
+    model = EspeciePokemon
+    template_name = "pokemon/pokemon_primera_parte.html"
+    queryset = EspeciePokemon.objects.filter(numero_pokedex__lte=50).order_by("nombre")
 
 """
 Participación:
 
-Realizar en el archivo views.py las siguientes ORMs con sus respectivoas vistas:
+1. Implementar una vista basada en clases que permita listar los
+# Pokémon cuyo número de Pokédex se encuentre entre el 101 y el 150,
+# ordenados por número de Pokédex de mayor a menor.
 
-1. Crear una nueva vista que permita mostrar todos los Pokémon cuyo nivel sea mayor o igual a 50
-- Ordenar los resultados por nivel de forma descendente.
-Mostrar los resultados en su respectivo template: 
-- La cantidad total de Pokémon encontrados, 
-- Mostrar un mensaje cuando no existan resultados.
+Requisitos:
+- Utilizar ListView y el atributo queryset.
+- Mostrar los resultados en una tabla utilizando Bootstrap.
+- Mostrar la cantidad total de Pokémon encontrados.
 
-2. Crear una nueva vista que permita mostrar los Pokémon pertenecientes a la región Kanto
--Ordenar los Pokémon alfabéticamente por nombre.
-Mostrar los resultados en su respectivo template: 
-- Los resultados en una tabla de Bootstrap
-- Mostrar la cantidad total de Pokémon de dicha región
+# | Componente | Nombre                         |
+# |------------|--------------------------------|
+# | View       | PokemonTerceraParteListVBC     |
+# | URL        | pokemon_tercera_parte_vbc/      |
+# | Template   | pokemon_tercera_parte.html      |
 
-3. Crear una nueva vista que permita mostrar un resumen de los Pokémon registrados en la base de datos.
-Cantidad total de Pokémon registrados.
-Cantidad de Pokémon con nivel mayor a 50.
-Cantidad de Pokémon con nivel menor o igual a 30.
-Cantidad de Pokémon pertenecientes a la región Kanto.
-Presentar estos resultados utilizando un componente Card de Bootstrap (Sugerencia)
+Tomar de referencia: Se ha dejado implementada la vista PokemonPrimeraParteListVBC
+como ejemplo del uso del atributo queryset en vistas basadas en clases. 
+Utilizarla como guía para desarrollar este ejercicio.
 
-ESTRUCTURA DE SUGERENCIA:
+2. Implementar una vista basada en clases que permita registrar nuevos entrenadores desde el aplicativo web.
+Requisitos:
+- Utilizar CreateView y ModelForm.
+- Aplicar Bootstrap al formulario.
+- Incorporar los botones Guardar y Cancelar.
+- Redireccionar al listado de entrenadores después del registro.
 
-+----------------------+----------------------+------------------------+-------------------------+
-| Ejercicio            | View                 | URL                    | Template                |
-+----------------------+----------------------+------------------------+-------------------------+
-| Pokémon de alto nivel| pokemon_alto_nivel   | /pokemon/alto-nivel/   | pokemon_alto_nivel.html |
-| Pokémon por región   | pokemon_por_region   | /pokemon/por-region/   | pokemon_por_region.html|
-| Estadísticas Pokémon | pokemon_estadisticas | /pokemon/estadisticas/ | pokemon_estadisticas.html|
-+----------------------+----------------------+------------------------+-------------------------+
+# | Componente | Nombre                         |
+# |------------|--------------------------------|
+# | View       | EntrenadorCreateVBC            |
+# | URL        | entrenador_create_vbc/         |
+# | Template   | entrenador_create.html         |
 
-Adjuntar al correo de entrega un solo archivo PDF llamado nombra_apellido_participacion.pdf con las capturas de pantalla 
-de los resultados que se verán en el navegador de tu proyecto: pokemon_manager.
+# CONSIDERACIONES:
+# - Mantener el diseño del aplicativo desarrollado en clase.
+# - Reutilizar las plantillas y componentes existentes.
+# - Verificar el correcto funcionamiento de ambas vistas.
+# - Subir los cambios a tu repositorio repositorio Git.
+
+
+Adjuntar al correo de entrega tu archivo PDF llamado nombra_apellido_participacion.pdf con las capturas 
+de pantalla necesarias de los resultados que se verán en el navegador de tu proyecto: pokemon_manager.
 
 Asunto: Participación para 2da práctica
 Correo: docente.cerseu.unmsm@gmail.com
-Hora de entrega: 11:59 pm - 07 Dic
+Hora de entrega: 11:59 pm - 13 de Dic
 
 """
