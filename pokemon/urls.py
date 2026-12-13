@@ -13,4 +13,9 @@ urlpatterns = [
     path('pokemon_edit/<int:numero_pokedex>', views.pokemon_edit, name="pokemon_edit"),
     path('pokemon_create/', views.pokemon_create, name="pokemon_create"),
     path('pokemon_detail/<int:numero_pokedex>', views.pokemon_detail, name="pokemon_detail"),
+    path('pokemon_search/', views.pokemon_search, name="pokemon_search"),
+
+    #URLs para las VBC
+    path('pokemon_list_vbc/', views.PokemonListVBC.as_view(), name="pokemon_list_vbc"),
+    path('pokemon_create_vbc', views.PokemonCreateVBC.as_view(), name="pokemon_create_vbc"),
 ]

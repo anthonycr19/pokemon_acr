@@ -1,5 +1,4 @@
-from multiprocessing import context
-
+from django.db.models import F, Q
 from django.shortcuts import render, get_object_or_404
 from django.http import Http404, HttpResponse
 from django.shortcuts import render, redirect
@@ -8,6 +7,10 @@ from pokemon.forms import PokemonForm
 # Create your views here.
 
 from pokemon.models import Entrenador, EspeciePokemon, PokemonCapturado
+
+from django.views.generic import ListView, CreateView, UpdateView, DeleteView
+
+from django.urls import reverse_lazy
 
 def inicio(request):
     return HttpResponse("Bienvenido a Pókemon Trainer Manager")
@@ -114,6 +117,28 @@ def lista_pokemon(request):
     # 12. Eliminar registros
     # PokemonCapturado.objects.filter(apodo='Pika').delete()
 
+    """Consultas complejas"""
+    #query = Q(nombre__startswith="Char") | Q(nombre__startswith="Pika")
+    #especies = EspeciePokemon.objects.filter(query)
+
+    """Negar Q"""
+    #query = Q(nombre__startswith="Char") & ~Q(numero_pokedex=149)
+    #especies = EspeciePokemon.objects.filter(query, numero_pokedex__gte=35)
+
+    """Error de consulta (Django no lo va a poder ejecutar)"""
+    #query = Q(nombre__startswith="Char") & Q(nombre__startswith="Blas")
+    #especies = EspeciePokemon.objects.filter(numero_pokedex=35, query)
+
+    """Crear ORM compleja que termina con 'e'"""
+    #query = Q(nombre__iendswith='e') & Q(numero_pokedex__gt=40)
+    #especies = EspeciePokemon.objects.filter(query)
+
+    """Uso de F()"""
+
+    #PokemonCapturado.objects.filter(nivel__lt=100).update(
+    #    nivel=F("nivel") + 10
+    #)
+
     return render(request, 'pokemon/lista_pokemon.html', context={'data': especies, 'total': total})
 
 
@@ -169,6 +194,36 @@ def pokemon_detail(request, numero_pokedex):
     }
 
     return render(request, 'pokemon/pokemon_detail.html', context)
+
+
+def pokemon_search(request):
+    query = request.GET.get('q', '')
+    print("Queryyy: {}".format(query))
+
+    filtro = (
+        Q(nombre__icontains=query)
+    )
+
+    especies = EspeciePokemon.objects.filter(filtro)
+    total = EspeciePokemon.objects.filter(filtro).count()
+
+    return render(request, 'pokemon/pokemon_search.html', context={'data': especies, 'total': total})
+
+
+"""Vistas basadas en clases"""
+
+class PokemonListVBC(ListView):
+    model = EspeciePokemon
+    template_name = "pokemon/pokemon_list_vc.html"
+
+
+class PokemonCreateVBC(CreateView):
+    model = EspeciePokemon
+    form_class = PokemonForm
+    template_name = 'pokemon/pokemon_create.html'
+    success_url = reverse_lazy('pokemon_list_vbc')
+
+
 """
 Participación:
 

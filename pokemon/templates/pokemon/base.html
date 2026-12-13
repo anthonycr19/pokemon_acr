@@ -110,12 +110,12 @@
                     </li>
                 </ul>
                 <form class="hstack gap-2" role="search">
-                    <input class="form-control" type="search" placeholder="Search" aria-label="Search"/>
-                    <button class="btn-solid btn-icon theme-secondary" type="submit">
-                        <svg class="bi" width="16" height="16">
-                            <use href="#search"/>
-                        </svg>
-                    </button>
+                    <input class="form-control" type="text" placeholder="Search" aria-label="Search" name="q" value="{{ q | escape }}">
+{#                    <button class="btn-solid btn-icon theme-secondary" type="submit">#}
+{#                        <svg class="bi" width="16" height="16">#}
+{#                            <use href="#search"/>#}
+{#                        </svg>#}
+{#                    </button>#}
                 </form>
             </div>
         </dialog>

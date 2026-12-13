@@ -11,7 +11,7 @@
             <p><strong>Número Pokédex: </strong>{{ pokemon.numero_pokedex }}</p>
 
             <a class="btn btn-secondary" href={% url 'lista_pokemon' %}>Regresar</a>
-            <a class="pokemon-button" href="{% url 'pokemon_edit' pokemon.numero_pokedex %}">Editar</a>
+            <a class="btn btn-primary" href="{% url 'pokemon_edit' pokemon.numero_pokedex %}">Editar</a>
       </div>
   </div>
 

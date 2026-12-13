@@ -1,0 +1,65 @@
+{% extends "pokemon/base.html" %}
+
+{#<p>{{ data.nombre }}</p>#}
+{#<p>{{ data.numero_pokedex }}</p>#}
+
+{% block title %}Pokémon con ORM{% endblock %}
+
+{% block content %}
+    <main class="pokemon-page">
+        <header class="pokemon-header">
+            <h1>Pokémon con ORM</h1>
+            <a class="pokemon-button" href="{% url 'lista_pokemon_datos_en_duro' %}">Ver lista con datos en duro</a>
+        </header>
+
+        <form method="GET" action="{% url 'pokemon_search' %} " class="d-flex gap-2 mb3">
+            <input type="text"
+                   name="q"
+                   class="form-control w-25"
+                   placeholder="Buscar Pókemon"
+                   value="{{ request.GET.q }}">
+            <button type="submit" class="btn btn-primary">
+                Buscar
+            </button>
+        </form>
+
+        <p>Total de Pokémon encontrados: {{ total }}</p>
+        <div class="pokemon-panel pokemon-table-wrap">
+            <table class="pokemon-table">
+                <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Número en la Pokédex</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                {% for pokemon in data %}
+                    <tr>
+                        <th scope="row">{{ forloop.counter }}</th>
+                        <td>{{ pokemon.nombre }}</td>
+                        <td>{{ pokemon.numero_pokedex }}</td>
+                        <td>
+                            <div class="pokemon-actions">
+
+                                <a class="pokemon-button" href="{% url 'pokemon_detail' pokemon.numero_pokedex %}">Ver detalle</a>
+                                <a class="pokemon-button pokemon-button-edit" href="{% url 'pokemon_edit' pokemon.numero_pokedex %}">Editar</a>
+                                <a class="pokemon-button pokemon-button-delete" href="{% url 'pokemon_delete' pokemon.numero_pokedex %}">Eliminar</a>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="4">Aún no hay Pokémon registrados.</td>
+                    </tr>
+                {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+    </main>
+
+{% endblock %}
