@@ -2,15 +2,25 @@ from django.db.models import F, Q
 from django.shortcuts import render, get_object_or_404
 from django.http import Http404, HttpResponse
 from django.shortcuts import render, redirect
+from rest_framework.permissions import IsAuthenticated
 
 from pokemon.forms import PokemonForm
 # Create your views here.
 
 from pokemon.models import Entrenador, EspeciePokemon, PokemonCapturado
 
-from django.views.generic import ListView, CreateView, UpdateView, DeleteView
+from django.views.generic import ListView, CreateView, UpdateView, DeleteView, DetailView
 
 from django.urls import reverse_lazy
+
+from django.core import serializers as ssr
+
+from pokemon.serializers import PokemonSerializer
+
+from rest_framework import status
+from rest_framework.response import Response
+from rest_framework.decorators import api_view, permission_classes
+
 
 def inicio(request):
     return HttpResponse("Bienvenido a Pókemon Trainer Manager")
@@ -227,6 +237,91 @@ class PokemonPrimeraParteListVBC(ListView):
     model = EspeciePokemon
     template_name = "pokemon/pokemon_primera_parte.html"
     queryset = EspeciePokemon.objects.filter(numero_pokedex__lte=50).order_by("nombre")
+
+class PokemonUpdateVBC(UpdateView):
+    model = EspeciePokemon
+    form_class = PokemonForm
+    template_name = "pokemon/pokemon_update_vc.html"
+    success_url = reverse_lazy('pokemon_list_vbc')
+
+    # Este método lo utilizamos cuando el valor por el que queremos eliminar no es el id del modelo
+    def get_object(self, queryset=None):
+        return get_object_or_404(EspeciePokemon, numero_pokedex=self.kwargs['numero_pokedex'])
+
+
+class PokemonDeleteVBC(DeleteView):
+    model = EspeciePokemon
+    template_name = "pokemon/pokemon_confirm_delete.html"
+    success_url = reverse_lazy('pokemon_list_vbc')
+
+    # Este método lo utilizamos cuando el valor por el que queremos editar no es el id del modelo
+    def get_object(self, queryset=None):
+        return get_object_or_404(EspeciePokemon, numero_pokedex=self.kwargs['numero_pokedex'])
+
+
+class PokemonDetailVBC(DetailView):
+    model = EspeciePokemon
+    template_name = "pokemon/pokemon_detail_vbc.html"
+    context_object_name = "pokemon"
+
+    def get_object(self, queryset=None):
+        return get_object_or_404(
+            EspeciePokemon,
+            numero_pokedex=self.kwargs['numero_pokedex']
+        )
+
+
+""" Serializers """
+
+def ListPokemonSerializers(request):
+    list_pokemon = ssr.serialize('json', EspeciePokemon.objects.all())
+
+    return HttpResponse(list_pokemon, content_type='application/json')
+
+
+""" APIs DRF"""
+@api_view(['GET', 'POST'])
+@permission_classes([IsAuthenticated])
+def pokemon_api_view(request):
+    if request.method == 'GET':
+        print("Ingresó a GET")
+        queryset = EspeciePokemon.objects.all()
+        serializers_class = PokemonSerializer(queryset, many=True)
+
+        return Response(serializers_class.data, status=status.HTTP_200_OK)
+
+    elif request.method == 'POST':
+        print("DATA POKEMON: {}".format(request.data))
+        serializers_class = PokemonSerializer(data=request.data)
+        if serializers_class.is_valid():
+            serializers_class.save()
+            return Response(serializers_class.data, status=status.HTTP_201_CREATED)
+
+        return Response(serializers_class.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+@api_view(['GET', 'PUT', 'DELETE'])
+@permission_classes([IsAuthenticated])
+def pokemon_details_view(request, pk):
+    pokemon = EspeciePokemon.objects.get(id=pk)
+
+    if pokemon:
+        if request.method == 'GET':
+            serializers_class = PokemonSerializer(pokemon)
+            return Response(serializers_class.data, status=status.HTTP_200_OK)
+
+        elif request.method == 'PUT':
+            serializers_class = PokemonSerializer(pokemon, data=request.data)
+            if serializers_class.is_valid():
+                serializers_class.save()
+                return Response(serializers_class.data, status=status.HTTP_202_ACCEPTED)
+            return Response(serializers_class.errors, status=status.HTTP_400_BAD_REQUEST)
+
+        elif request.method == 'DELETE':
+            pokemon.delete()
+            return Response("El pokemon se ha eliminado correctamente de la BD", status=status.HTTP_202_ACCEPTED)
+
+
 
 """
 Participación:
