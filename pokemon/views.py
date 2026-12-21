@@ -281,7 +281,7 @@ def ListPokemonSerializers(request):
 
 """ APIs DRF"""
 @api_view(['GET', 'POST'])
-@permission_classes([IsAuthenticated])
+# @permission_classes([IsAuthenticated])
 def pokemon_api_view(request):
     if request.method == 'GET':
         print("Ingresó a GET")
@@ -301,7 +301,7 @@ def pokemon_api_view(request):
 
 
 @api_view(['GET', 'PUT', 'DELETE'])
-@permission_classes([IsAuthenticated])
+# @permission_classes([IsAuthenticated])
 def pokemon_details_view(request, pk):
     pokemon = EspeciePokemon.objects.get(id=pk)
 
@@ -324,49 +324,39 @@ def pokemon_details_view(request, pk):
 
 
 """
-Participación:
+Participación de clase – Django REST Framework
 
-1. Implementar una vista basada en clases que permita listar los
-# Pokémon cuyo número de Pokédex se encuentre entre el 101 y el 150,
-# ordenados por número de Pokédex de mayor a menor.
+## Ejercicio 01: Listado de Pokémon por nivel
 
-Requisitos:
-- Utilizar ListView y el atributo queryset.
-- Mostrar los resultados en una tabla utilizando Bootstrap.
-- Mostrar la cantidad total de Pokémon encontrados.
+Implementar un endpoint que permita listar los Pokémon con nivel
+mayor o igual a 50, ordenados alfabéticamente por nombre.
 
-# | Componente | Nombre                         |
-# |------------|--------------------------------|
-# | View       | PokemonTerceraParteListVBC     |
-# | URL        | pokemon_tercera_parte_vbc/      |
-# | Template   | pokemon_tercera_parte.html      |
+- Utilizar ModelSerializer y el ORM de Django (apoyarse de un serializers.py)
+- Implementar la vista y configurar su URL.
+- Retornar los resultados en formato JSON.
+- Método HTTP: GET.
+- URL: /api/pokemon/alto-nivel/
 
-Tomar de referencia: Se ha dejado implementada la vista PokemonPrimeraParteListVBC
-como ejemplo del uso del atributo queryset en vistas basadas en clases. 
-Utilizarla como guía para desarrollar este ejercicio.
+## Ejercicio 02: Registro de un nuevo Pokémon
 
-2. Implementar una vista basada en clases que permita registrar nuevos entrenadores desde el aplicativo web.
-Requisitos:
-- Utilizar CreateView y ModelForm.
-- Incorporar los botones Guardar y Cancelar.
-- Redireccionar al listado de entrenadores después del registro.
+Implementar un endpoint que permita registrar un nuevo Pokémon
+en la base de datos.
 
-# | Componente | Nombre                         |
-# |------------|--------------------------------|
-# | View       | EntrenadorCreateVBC            |
-# | URL        | entrenador_create_vbc/         |
-# | Template   | entrenador_create.html         |
+- Utilizar el serializer para validar los datos.
+- Implementar la vista y configurar su URL.
+- Retornar el estado HTTP 201 si el registro es exitoso
+  o 400 si los datos son incorrectos.
+- Método HTTP: POST.
+- URL: /api/pokemon/create/
 
-# CONSIDERACIONES:
-# - Mantener el diseño del aplicativo desarrollado en clase.
-# - Reutilizar las plantillas y componentes existentes.
-# - Subir los cambios a tu repositorio repositorio Git.
+## Consideraciones
+- Realizar las pruebas mediante Postman o la interfaz de DRF (ambas son aceptables).
+- Adjuntar capturas del código y de los resultados obtenidos.
+- Compartir el enlace del repositorio de GitHub
+- No se requiere implementar la autenticación mediante JWT
 
-Adjuntar al correo de entrega tu archivo PDF llamado nombra_apellido_participacion.pdf con las capturas 
-de pantalla necesarias de los resultados que se verán en el navegador de tu proyecto: pokemon_manager.
-
-Asunto: Participación para 2da práctica
+Asunto: Participación para examen final
 Correo: docente.cerseu.unmsm@gmail.com
-Hora de entrega: 11:59 pm - 13 de Dic
+Entrega máxima: 11:59 pm - 22 de Dic
 
 """
