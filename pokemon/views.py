@@ -281,7 +281,7 @@ def ListPokemonSerializers(request):
 
 """ APIs DRF"""
 @api_view(['GET', 'POST'])
-# @permission_classes([IsAuthenticated])
+@permission_classes([IsAuthenticated])
 def pokemon_api_view(request):
     if request.method == 'GET':
         print("Ingresó a GET")
@@ -301,7 +301,7 @@ def pokemon_api_view(request):
 
 
 @api_view(['GET', 'PUT', 'DELETE'])
-# @permission_classes([IsAuthenticated])
+@permission_classes([IsAuthenticated])
 def pokemon_details_view(request, pk):
     pokemon = EspeciePokemon.objects.get(id=pk)
 

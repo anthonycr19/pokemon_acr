@@ -45,7 +45,8 @@
                     <tr>
                         <th scope="col">#</th>
                         <th scope="col">Nombre</th>
-                        <th scope="col">Número en la Pokédex</th>
+                        <th scope="col" class="text-center">Número en la Pokédex</th>
+                        <th scope="col">Imagen</th>
                         <th scope="col">Acciones</th>
                     </tr>
                 </thead>
@@ -55,7 +56,19 @@
                     <tr>
                         <th scope="row">{{ forloop.counter }}</th>
                         <td>{{ pokemon.nombre }}</td>
-                        <td>{{ pokemon.numero_pokedex }}</td>
+                        <td class="text-center align-middle">{{ pokemon.numero_pokedex }}</td>
+                         <!-- Imagen del Pokémon -->
+                        <!-- https://github.com/PokeAPI/sprites/tree/master -->
+                        <!-- https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png -->
+                        <td>
+                            <img
+                                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/{{ pokemon.numero_pokedex }}.png"
+                                alt="{{ pokemon.nombre }}"
+                                width="60"
+                                height="60"
+                                loading="lazy"
+                            >
+                        </td>
                         <td>
                             <div class="pokemon-actions">
 
